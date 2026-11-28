@@ -166,7 +166,23 @@ const DAYS = [{"day": 1, "phase": "A", "title": "DART PROGRAM BASICS, VARIABLES,
       xp: 0, awardedXpIds: [], completedDays: [], completedProjects: [], completedExercises: [], completedVivas: [],
       vivaAnswers: {}, userCode: {}, conceptLevels: {}, flashcardIndex: {}, flashcardFlipped: false, revisions: []
     };
-    try { const s = localStorage.getItem(STORAGE_KEY); if (s) state = { ...state, ...JSON.parse(s) }; } catch (e) {}
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+      const s = localStorage.getItem(STORAGE_KEY);
+      if (s) {
+        const parsed = JSON.parse(s);
+        state = {
+          ...state,
+          ...parsed,
+          activeDay: 1,
+          activeMode: 'learn',
+          phaseFilter: 'all',
+          searchQuery: '',
+          flashcardFlipped: false
+        };
+      }
+    } catch (e) {}
 
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
     function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k; }
