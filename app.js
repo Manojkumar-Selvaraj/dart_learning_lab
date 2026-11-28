@@ -282,6 +282,7 @@ const DAYS = [{"day": 1, "phase": "A", "title": "DART PROGRAM BASICS, VARIABLES,
       }).join('');
       list.querySelectorAll('.day-card').forEach(b => b.addEventListener('click', () => {
         state.activeDay = Number(b.getAttribute('data-day'));
+        state.activeMode = 'learn';
         state.flashcardFlipped = false;
         saveState(); closeSidebar(); renderAll(); window.scrollTo({top: 0, behavior: 'smooth'});
       }));
